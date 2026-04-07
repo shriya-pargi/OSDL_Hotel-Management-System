@@ -11,6 +11,33 @@
     -fx-background-color: #f4f0fb;
 }
 
+
+/* Dropdown styling */
+.status-dropdown {
+    -fx-background-color: #f5f7fa;
+    -fx-border-color: #dcdfe6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 3 8;
+    -fx-font-size: 12px;
+}
+
+/* Apply button */
+.btn-apply {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+}
+
+/* Delete button */
+.btn-delete {
+    -fx-background-color: #ff4d4f;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+}
+
 /* ── TOP HEADER ───────────────────────────────────────────── */
 .top-header {
     -fx-background-color: white;

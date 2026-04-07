@@ -12,6 +12,12 @@ import java.util.stream.Collectors;
 public class RoomService {
     private final DataStore store = DataStore.getInstance();
     private final DatabaseManager db = DatabaseManager.getInstance();
+    private BookingService bookingService;
+
+    private BookingService getBookingService() {
+        if (bookingService == null) bookingService = new BookingService();
+        return bookingService;
+    }
 
     public void addRoom(Room room) {
         store.addRoom(room);
@@ -58,12 +64,19 @@ public class RoomService {
                 .findFirst();
     }
 
+    public Optional<Room> findRoom(String roomNumber) {
+        return store.findRoom(roomNumber);
+    }
+
     public void updateRoomStatus(String roomNumber, Room.RoomStatus status) {
         store.findRoom(roomNumber).ifPresent(r -> {
             r.setStatus(status);
             db.upsertRoom(r.getRoomNumber(), r.getRoomType(),
                     r.getBasePrice(), status.name());
             Logger.log("ROOM", "Room " + roomNumber + " status → " + status);
+            if (status == Room.RoomStatus.AVAILABLE) {
+                getBookingService().processWaitingQueue(roomNumber);
+            }
         });
     }
 

@@ -57,7 +57,15 @@ public class DataStore {
 
         // Seed default rooms if empty
         if (rooms.isEmpty()) seedDefaultRooms();
-
+        // 🔥 FIX: Reconstruct room occupancy from existing customers
+        for (Customer c : customers) {
+            Optional<Room> roomOpt = findRoom(c.getRoomNumber());
+            if (roomOpt.isPresent()) {
+                Room room = roomOpt.get();
+                room.setStatus(Room.RoomStatus.OCCUPIED);
+                room.setCurrentCustomerId(c.getId());
+            }
+        }
         Logger.log("DATA", "Data loaded. Rooms: " + rooms.size()
                 + ", Customers: " + customers.size());
     }

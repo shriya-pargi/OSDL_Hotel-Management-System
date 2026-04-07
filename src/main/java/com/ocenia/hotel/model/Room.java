@@ -20,12 +20,15 @@ public abstract class Room implements Serializable {
 
     public Room(String roomNumber, double basePrice) {
         if (roomNumber == null || roomNumber.trim().isEmpty()) {
-            throw new IllegalArgumentException("Room number cannot be empty");
+            throw new IllegalArgumentException("Room number must not be empty.");
         }
-        if (basePrice < 0) {
-            throw new IllegalArgumentException("Base price cannot be negative");
+        if ("0".equals(roomNumber.trim())) {
+            throw new IllegalArgumentException("Room number must not be '0'.");
         }
-        this.roomNumber = roomNumber;
+        if (basePrice <= 0) {
+            throw new IllegalArgumentException("Base price must be greater than 0.");
+        }
+        this.roomNumber = roomNumber.trim();
         this.basePrice = basePrice;
         this.status = RoomStatus.AVAILABLE;
     }

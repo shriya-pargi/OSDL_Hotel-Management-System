@@ -60,7 +60,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.ocenia.hotel.MainApp</mainClass>
+                    <mainClass>com.ocenia.hotel/com.ocenia.hotel.MainApp</mainClass>
                 </configuration>
             </plugin>
 

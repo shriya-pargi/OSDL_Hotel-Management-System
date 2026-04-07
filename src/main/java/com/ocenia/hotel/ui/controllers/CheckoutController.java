@@ -33,12 +33,13 @@ public class CheckoutController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         refreshRoomCombo();
     }
-
+    
     private void refreshRoomCombo() {
-        List<String> occupied = DataStore.getInstance().getRooms().stream()
-                .filter(r -> r.getStatus() == Room.RoomStatus.OCCUPIED)
-                .map(Room::getRoomNumber)
-                .collect(Collectors.toList());
+        List<Room> rooms = roomService.filterByStatus(Room.RoomStatus.OCCUPIED);
+        System.out.println("OCCUPIED ROOMS: " + rooms.size()); // 👈 DEBUG
+        List<String> occupied = rooms.stream()
+            .map(Room::getRoomNumber)
+            .collect(Collectors.toList());
         cbOccupied.setItems(FXCollections.observableArrayList(occupied));
     }
 
@@ -97,10 +98,19 @@ public class CheckoutController implements Initializable {
 
     @FXML void handleCheckout() {
         if (currentCustomer == null) return;
-
+        
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+            "Proceed with checkout?",
+            ButtonType.YES, ButtonType.NO);
+        
+        if (confirm.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) return;
         Optional<Bill> bill = billingService.checkout(currentCustomer.getRoomNumber());
         if (bill.isPresent()) {
             showBillDialog(bill.get());
+            roomService.updateRoomStatus(
+                currentCustomer.getRoomNumber(),
+                Room.RoomStatus.AVAILABLE
+            );
             guestInfoCard.setVisible(false);
             guestInfoCard.setManaged(false);
             currentCustomer = null;

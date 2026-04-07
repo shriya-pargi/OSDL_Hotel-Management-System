@@ -29,7 +29,7 @@ public class BillingService {
 
         Room room = roomOpt.get();
         Customer customer = custOpt.get();
-
+        customer.setCheckOutDate(java.time.LocalDate.now());
         String billId = "INV" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
         Bill bill = new Bill(billId, customer, room);
         store.addBill(bill);

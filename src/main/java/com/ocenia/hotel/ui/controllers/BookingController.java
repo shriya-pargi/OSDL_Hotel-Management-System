@@ -12,6 +12,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -19,9 +21,9 @@ import java.util.stream.Collectors;
 
 public class BookingController implements Initializable {
 
-    @FXML private TextField tfName, tfPhone;
-    @FXML private ComboBox<String> cbType, cbRoom;
-    @FXML private Spinner<Integer> spDays;
+    @FXML private TextField tfName, tfPhone, tfAge;
+    @FXML private ComboBox<String> cbType, cbRoom, cbIdProof;
+    @FXML private DatePicker dpCheckIn, dpCheckOut;
     @FXML private Label lblEstimate;
 
     @FXML private TableView<Booking> bookingTable;
@@ -33,14 +35,24 @@ public class BookingController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        // Room type filter
         cbType.setItems(FXCollections.observableArrayList("Any", "Standard", "Deluxe", "Suite"));
         cbType.getSelectionModel().selectFirst();
         cbType.setOnAction(e -> refreshRoomCombo());
 
+        // ID Proof options
+        cbIdProof.setItems(FXCollections.observableArrayList("Aadhar", "Passport", "Other"));
+        cbIdProof.getSelectionModel().selectFirst();
+
+        // Default dates: today → tomorrow
+        dpCheckIn.setValue(LocalDate.now());
+        dpCheckOut.setValue(LocalDate.now().plusDays(1));
+
         refreshRoomCombo();
 
-        // Price estimate listener
-        spDays.valueProperty().addListener((obs, o, n) -> updateEstimate());
+        // Update estimate whenever dates or room selection changes
+        dpCheckIn.valueProperty().addListener((obs, o, n) -> updateEstimate());
+        dpCheckOut.valueProperty().addListener((obs, o, n) -> updateEstimate());
         cbRoom.setOnAction(e -> updateEstimate());
 
         setupBookingTable();
@@ -62,27 +74,58 @@ public class BookingController implements Initializable {
 
     private void updateEstimate() {
         String roomNum = cbRoom.getValue();
-        if (roomNum == null) { lblEstimate.setText("₹0.00"); return; }
-        DataStore.getInstance().findRoom(roomNum).ifPresentOrElse(r -> {
-            int days = spDays.getValue();
-            lblEstimate.setText(String.format("₹%.2f", r.calculatePrice(days)));
-        }, () -> lblEstimate.setText("₹0.00"));
+        LocalDate checkIn  = dpCheckIn.getValue();
+        LocalDate checkOut = dpCheckOut.getValue();
+
+        if (roomNum == null || checkIn == null || checkOut == null
+                || !checkOut.isAfter(checkIn)) {
+            lblEstimate.setText("₹0.00");
+            return;
+        }
+
+        int days = (int) ChronoUnit.DAYS.between(checkIn, checkOut);
+        DataStore.getInstance().findRoom(roomNum).ifPresentOrElse(
+                r -> lblEstimate.setText(String.format("₹%.2f", r.calculatePrice(days))),
+                () -> lblEstimate.setText("₹0.00"));
     }
 
     @FXML void handleBook() {
-        String name = tfName.getText().trim();
-        String phone = tfPhone.getText().trim();
-        String room = cbRoom.getValue();
-        int days = spDays.getValue();
+        String name    = tfName.getText().trim();
+        String phone   = tfPhone.getText().trim();
+        String room    = cbRoom.getValue();
+        String idProof = cbIdProof.getValue();
+        LocalDate checkIn  = dpCheckIn.getValue();
+        LocalDate checkOut = dpCheckOut.getValue();
 
+        // Validate
         if (name.isEmpty() || phone.isEmpty()) {
             alert("Name and phone are required."); return;
         }
         if (room == null) {
             alert("No available room selected."); return;
         }
+        if (checkIn == null || checkOut == null) {
+            alert("Check-in and check-out dates are required."); return;
+        }
+        if (!checkOut.isAfter(checkIn)) {
+            alert("Check-out date must be after check-in date."); return;
+        }
+        if (idProof == null || idProof.isEmpty()) {
+            alert("ID Proof is required."); return;
+        }
 
-        Optional<Booking> result = bookingService.bookRoom(name, phone, room, days);
+        int age;
+        try {
+            age = Integer.parseInt(tfAge.getText().trim());
+        } catch (NumberFormatException e) {
+            alert("Please enter a valid age."); return;
+        }
+        if (age <= 18) {
+            alert("Guest age must be greater than 18."); return;
+        }
+
+        Optional<Booking> result = bookingService.bookRoom(
+                name, phone, room, checkIn, checkOut, idProof, age);
         if (result.isPresent()) {
             showSuccess("Booking confirmed! Room " + room + " for " + name);
             clearForm();
@@ -94,17 +137,39 @@ public class BookingController implements Initializable {
     }
 
     @FXML void handleAutoBook() {
-        String name = tfName.getText().trim();
-        String phone = tfPhone.getText().trim();
-        String type = cbType.getValue();
-        int days = spDays.getValue();
+        String name    = tfName.getText().trim();
+        String phone   = tfPhone.getText().trim();
+        String type    = cbType.getValue();
+        String idProof = cbIdProof.getValue();
+        LocalDate checkIn  = dpCheckIn.getValue();
+        LocalDate checkOut = dpCheckOut.getValue();
 
         if (name.isEmpty() || phone.isEmpty()) {
             alert("Name and phone required for auto-booking."); return;
         }
+        if (checkIn == null || checkOut == null) {
+            alert("Check-in and check-out dates are required."); return;
+        }
+        if (!checkOut.isAfter(checkIn)) {
+            alert("Check-out date must be after check-in date."); return;
+        }
+        if (idProof == null || idProof.isEmpty()) {
+            alert("ID Proof is required."); return;
+        }
+
+        int age;
+        try {
+            age = Integer.parseInt(tfAge.getText().trim());
+        } catch (NumberFormatException e) {
+            alert("Please enter a valid age."); return;
+        }
+        if (age <= 18) {
+            alert("Guest age must be greater than 18."); return;
+        }
 
         Optional<Booking> result = bookingService.autoBook(
-                name, phone, "Any".equals(type) ? null : type, days);
+                name, phone, "Any".equals(type) ? null : type,
+                checkIn, checkOut, idProof, age);
         if (result.isPresent()) {
             showSuccess("Auto-booked: Room " + result.get().getRoomNumber());
             clearForm();
@@ -134,9 +199,13 @@ public class BookingController implements Initializable {
     }
 
     private void clearForm() {
-        tfName.clear(); tfPhone.clear();
+        tfName.clear();
+        tfPhone.clear();
+        tfAge.clear();
         cbType.getSelectionModel().selectFirst();
-        spDays.getValueFactory().setValue(1);
+        cbIdProof.getSelectionModel().selectFirst();
+        dpCheckIn.setValue(LocalDate.now());
+        dpCheckOut.setValue(LocalDate.now().plusDays(1));
     }
 
     private void alert(String msg) {

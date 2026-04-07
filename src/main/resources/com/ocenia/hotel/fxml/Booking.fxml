@@ -22,12 +22,13 @@
 
         <GridPane hgap="16" vgap="14">
             <columnConstraints>
-                <ColumnConstraints minWidth="150" prefWidth="170"/>
+                <ColumnConstraints minWidth="140" prefWidth="160"/>
                 <ColumnConstraints hgrow="ALWAYS"/>
-                <ColumnConstraints minWidth="150" prefWidth="170"/>
+                <ColumnConstraints minWidth="140" prefWidth="160"/>
                 <ColumnConstraints hgrow="ALWAYS"/>
             </columnConstraints>
 
+            <!-- Row 0: Name + Phone -->
             <Label text="Guest Name *" GridPane.columnIndex="0" GridPane.rowIndex="0"
                    styleClass="form-label"/>
             <TextField fx:id="tfName" promptText="Full name"
@@ -38,32 +39,49 @@
             <TextField fx:id="tfPhone" promptText="Mobile number"
                        GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="form-field"/>
 
-            <Label text="Preferred Room Type" GridPane.columnIndex="0" GridPane.rowIndex="1"
+            <!-- Row 1: Room Type + Specific Room -->
+            <Label text="Room Type" GridPane.columnIndex="0" GridPane.rowIndex="1"
                    styleClass="form-label"/>
             <ComboBox fx:id="cbType" maxWidth="Infinity"
                       GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-field"/>
 
-            <Label text="Specific Room (optional)" GridPane.columnIndex="2" GridPane.rowIndex="1"
+            <Label text="Specific Room (opt.)" GridPane.columnIndex="2" GridPane.rowIndex="1"
                    styleClass="form-label"/>
             <ComboBox fx:id="cbRoom" maxWidth="Infinity"
                       GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="form-field"/>
 
-            <Label text="Stay Duration (days) *" GridPane.columnIndex="0" GridPane.rowIndex="2"
+            <!-- Row 2: Check-In + Check-Out (replaces Spinner) -->
+            <Label text="Check-In Date *" GridPane.columnIndex="0" GridPane.rowIndex="2"
                    styleClass="form-label"/>
-            <Spinner fx:id="spDays" min="1" max="365" initialValue="1"
-                     GridPane.columnIndex="1" GridPane.rowIndex="2"
-                     styleClass="form-field" prefWidth="120" editable="true"/>
+            <DatePicker fx:id="dpCheckIn" maxWidth="Infinity"
+                        GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-field"/>
+
+            <Label text="Check-Out Date *" GridPane.columnIndex="2" GridPane.rowIndex="2"
+                   styleClass="form-label"/>
+            <DatePicker fx:id="dpCheckOut" maxWidth="Infinity"
+                        GridPane.columnIndex="3" GridPane.rowIndex="2" styleClass="form-field"/>
+
+            <!-- Row 3: ID Proof + Age -->
+            <Label text="ID Proof *" GridPane.columnIndex="0" GridPane.rowIndex="3"
+                   styleClass="form-label"/>
+            <ComboBox fx:id="cbIdProof" maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="form-field"/>
+
+            <Label text="Age *" GridPane.columnIndex="2" GridPane.rowIndex="3"
+                   styleClass="form-label"/>
+            <TextField fx:id="tfAge" promptText="Must be above 18"
+                       GridPane.columnIndex="3" GridPane.rowIndex="3" styleClass="form-field"/>
         </GridPane>
 
         <!-- Price Preview -->
-        <HBox styleClass="price-preview" alignment="CENTER_LEFT" spacing="12">
-            <padding><Insets top="14" bottom="14" left="18" right="18"/></padding>
+        <HBox styleClass="price-preview" alignment="CENTER_LEFT" spacing="8">
+            <padding><Insets top="12" bottom="12" left="16" right="16"/></padding>
             <Label text="Estimated Total:" styleClass="form-label"/>
             <Label fx:id="lblEstimate" text="₹0.00" styleClass="estimate-value"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="📋  Book Room" styleClass="btn-primary"
-                    onAction="#handleBook" prefWidth="150"/>
-            <Button text="⚡  Auto-Assign" styleClass="btn-secondary"
+            <Button text="📋 Book Room" styleClass="btn-primary"
+                    onAction="#handleBook" prefWidth="140"/>
+            <Button text="Auto-Assign" styleClass="btn-secondary"
                     onAction="#handleAutoBook"/>
         </HBox>
     </VBox>
@@ -76,8 +94,8 @@
                 <TableColumn fx:id="colBId"     text="Booking ID"  prefWidth="120"/>
                 <TableColumn fx:id="colBCust"   text="Customer"    prefWidth="160"/>
                 <TableColumn fx:id="colBRoom"   text="Room"        prefWidth="80"/>
-                <TableColumn fx:id="colBDate"   text="Date"        prefWidth="120"/>
-                <TableColumn fx:id="colBStatus" text="Status"      prefWidth="120"/>
+                <TableColumn fx:id="colBDate"   text="Date"        prefWidth="110"/>
+                <TableColumn fx:id="colBStatus" text="Status"      prefWidth="110"/>
             </columns>
             <placeholder><Label text="No bookings yet." styleClass="empty-label"/></placeholder>
         </TableView>

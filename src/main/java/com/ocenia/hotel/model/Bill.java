@@ -37,25 +37,31 @@ public class Bill implements Serializable {
         sb.append("----------------------------------------\n");
         sb.append("Guest Name  : ").append(customer.getName()).append("\n");
         sb.append("Phone       : ").append(customer.getPhone()).append("\n");
+        sb.append("ID Proof    : ").append(customer.getIdProof()).append("\n");
         sb.append("Room        : ").append(room.getRoomNumber())
                 .append(" (").append(room.getRoomType()).append(")\n");
-        sb.append("Check-In    : ").append(customer.getCheckInDate()).append("\n");
-        sb.append("Check-Out   : ").append(customer.getExpectedCheckOut()).append("\n");
-        sb.append("Stay        : ").append(customer.getStayDuration()).append(" day(s)\n");
+        sb.append("Check-in: ").append(customer.getCheckInDate()).append("\n");
+        sb.append("Planned Checkout: ").append(customer.getExpectedCheckOut()).append("\n");
+        sb.append("Actual Checkout: ").append(customer.getCheckOutDate()).append("\n");
+        sb.append("Intended Stay        : ").append(customer.getStayDuration()).append(" day(s)\n");
         sb.append("----------------------------------------\n");
         sb.append(String.format("Room Charges : ₹%.2f%n", roomCharges));
-        sb.append("Services:\n");
-        List<Customer.Service> svc = customer.getServices();
-        if (svc.isEmpty()) {
-            sb.append("  None\n");
-        } else {
-            for (Customer.Service s : svc) {
-                sb.append(String.format("  %-10s : ₹%.2f%n", s.getLabel(), s.getCost()));
-            }
+        sb.append("\n--- Services ---\n");
+        for (Customer.Service svc : customer.getServices()) {
+            sb.append(svc.getLabel())
+            .append(" - ₹")
+            .append(String.format("%.2f", svc.getCost()))
+            .append("\n");
         }
-        sb.append(String.format("Service Total: ₹%.2f%n", serviceCharges));
+        sb.append("\n--- Charges ---\n");
+        sb.append("Room Charges: ₹").append(String.format("%.2f", getRoomCharges())).append("\n");
+        sb.append("Service Charges: ₹").append(String.format("%.2f", getServiceCharges())).append("\n");
         sb.append("----------------------------------------\n");
-        sb.append(String.format("TOTAL AMOUNT : ₹%.2f%n", totalAmount));
+        sb.append("TOTAL AMOUNT: ₹").append(String.format("%.2f", getTotalAmount())).append("\n");
+        sb.append("----------------------------------------\n");
+        sb.append("\n--- Note ---\n");
+        sb.append("Early checkout does not reduce charges.\n");
+        sb.append("Full booking amount is applicable.\n");
         sb.append("========================================\n");
         sb.append("   Thank you for staying at OCENIA!\n");
         sb.append("========================================\n");
