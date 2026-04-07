@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox spacing="20" styleClass="page-container"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ocenia.hotel.ui.controllers.RoomsController"
+      xmlns="http://javafx.com/javafx/17">
+
+    <padding><Insets top="28" bottom="28" left="28" right="28"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Room Management" styleClass="page-title"/>
+            <Label text="Add, view, and manage all hotel rooms and their statuses." styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <!-- Add Room Form -->
+    <VBox styleClass="card-white" spacing="14">
+        <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+        <Label text="➕ Add New Room" styleClass="section-header"/>
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130" prefWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="130" prefWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Room Number" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                   styleClass="form-label"/>
+            <TextField fx:id="tfRoomNumber" promptText="e.g. 104"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"
+                       styleClass="form-field"/>
+
+            <Label text="Room Type" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                   styleClass="form-label"/>
+            <ComboBox fx:id="cbRoomType" maxWidth="Infinity"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0"
+                      styleClass="form-field"/>
+
+            <Label text="Base Price (₹/night)" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                   styleClass="form-label"/>
+            <TextField fx:id="tfBasePrice" promptText="e.g. 3000"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"
+                       styleClass="form-field"/>
+        </GridPane>
+        <HBox spacing="10">
+            <Button text="Add Room" styleClass="btn-primary" onAction="#handleAddRoom"/>
+            <Button text="Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+        </HBox>
+    </VBox>
+
+    <!-- Filter + Search -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Filter by Status:" styleClass="form-label"/>
+        <ComboBox fx:id="cbFilter" styleClass="form-field" prefWidth="165"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="tfSearch" promptText="🔍  Search rooms..." prefWidth="230"
+                   styleClass="form-field" onKeyReleased="#handleSearch"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="roomTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colRoomNum" text="Room #"     prefWidth="80"/>
+            <TableColumn fx:id="colType"    text="Type"       prefWidth="100"/>
+            <TableColumn fx:id="colPrice"   text="Price/Night" prefWidth="110"/>
+            <TableColumn fx:id="colStatus"  text="Status"     prefWidth="120"/>
+            <TableColumn fx:id="colActions" text="Change Status / Delete" prefWidth="290"/>
+        </columns>
+        <placeholder><Label text="No rooms found." styleClass="empty-label"/></placeholder>
+    </TableView>
+
+</VBox>

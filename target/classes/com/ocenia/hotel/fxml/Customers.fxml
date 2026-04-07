@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox spacing="20" styleClass="page-container"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ocenia.hotel.ui.controllers.CustomersController"
+      xmlns="http://javafx.com/javafx/17">
+
+    <padding><Insets top="28" bottom="28" left="28" right="28"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Customer Management" styleClass="page-title"/>
+            <Label text="View all current guests and their stay details." styleClass="page-subtitle"/>
+        </VBox>
+        <Label fx:id="lblGuestCount" text="Total Guests: 0" styleClass="badge-label"/>
+        <Button text="🔄 Refresh" styleClass="btn-secondary" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="customerTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"           prefWidth="110"/>
+            <TableColumn fx:id="colName"     text="Name"         prefWidth="160"/>
+            <TableColumn fx:id="colPhone"    text="Phone"        prefWidth="130"/>
+            <TableColumn fx:id="colRoom"     text="Room"         prefWidth="70"/>
+            <TableColumn fx:id="colCheckin"  text="Check-In"     prefWidth="110"/>
+            <TableColumn fx:id="colDays"     text="Days"         prefWidth="60"/>
+            <TableColumn fx:id="colCheckout" text="Expected C/O" prefWidth="120"/>
+            <TableColumn fx:id="colOverdue"  text="Status"       prefWidth="110"/>
+        </columns>
+        <placeholder><Label text="No guests currently checked in." styleClass="empty-label"/></placeholder>
+    </TableView>
+
+</VBox>

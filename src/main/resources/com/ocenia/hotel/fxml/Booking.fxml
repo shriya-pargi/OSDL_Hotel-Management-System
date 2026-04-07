@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox spacing="20" styleClass="page-container"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ocenia.hotel.ui.controllers.BookingController"
+      xmlns="http://javafx.com/javafx/17">
+
+    <padding><Insets top="28" bottom="28" left="28" right="28"/></padding>
+
+    <VBox spacing="4">
+        <Label text="New Booking" styleClass="page-title"/>
+        <Label text="Book a room for a new guest." styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Booking Form -->
+    <VBox styleClass="card-white" spacing="16">
+        <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+        <Label text="Guest Details" styleClass="section-header"/>
+
+        <GridPane hgap="16" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150" prefWidth="170"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="150" prefWidth="170"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Guest Name *" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                   styleClass="form-label"/>
+            <TextField fx:id="tfName" promptText="Full name"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-field"/>
+
+            <Label text="Phone *" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                   styleClass="form-label"/>
+            <TextField fx:id="tfPhone" promptText="Mobile number"
+                       GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="form-field"/>
+
+            <Label text="Preferred Room Type" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                   styleClass="form-label"/>
+            <ComboBox fx:id="cbType" maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-field"/>
+
+            <Label text="Specific Room (optional)" GridPane.columnIndex="2" GridPane.rowIndex="1"
+                   styleClass="form-label"/>
+            <ComboBox fx:id="cbRoom" maxWidth="Infinity"
+                      GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="form-field"/>
+
+            <Label text="Stay Duration (days) *" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                   styleClass="form-label"/>
+            <Spinner fx:id="spDays" min="1" max="365" initialValue="1"
+                     GridPane.columnIndex="1" GridPane.rowIndex="2"
+                     styleClass="form-field" prefWidth="120" editable="true"/>
+        </GridPane>
+
+        <!-- Price Preview -->
+        <HBox styleClass="price-preview" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="14" bottom="14" left="18" right="18"/></padding>
+            <Label text="Estimated Total:" styleClass="form-label"/>
+            <Label fx:id="lblEstimate" text="₹0.00" styleClass="estimate-value"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="📋  Book Room" styleClass="btn-primary"
+                    onAction="#handleBook" prefWidth="150"/>
+            <Button text="⚡  Auto-Assign" styleClass="btn-secondary"
+                    onAction="#handleAutoBook"/>
+        </HBox>
+    </VBox>
+
+    <!-- Recent Bookings -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Recent Bookings" styleClass="section-header"/>
+        <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colBId"     text="Booking ID"  prefWidth="120"/>
+                <TableColumn fx:id="colBCust"   text="Customer"    prefWidth="160"/>
+                <TableColumn fx:id="colBRoom"   text="Room"        prefWidth="80"/>
+                <TableColumn fx:id="colBDate"   text="Date"        prefWidth="120"/>
+                <TableColumn fx:id="colBStatus" text="Status"      prefWidth="120"/>
+            </columns>
+            <placeholder><Label text="No bookings yet." styleClass="empty-label"/></placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

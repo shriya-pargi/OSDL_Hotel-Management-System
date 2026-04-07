@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox spacing="20" styleClass="page-container"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ocenia.hotel.ui.controllers.BillingController"
+      xmlns="http://javafx.com/javafx/17">
+
+    <padding><Insets top="28" bottom="28" left="28" right="28"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Billing &amp; Revenue" styleClass="page-title"/>
+            <Label text="View past bills, export receipts, and track revenue." styleClass="page-subtitle"/>
+        </VBox>
+        <Button text="🔄 Refresh" styleClass="btn-secondary" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- Revenue Summary -->
+    <HBox spacing="16">
+        <VBox styleClass="stat-card, card-mint" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="18" bottom="18" left="18" right="18"/></padding>
+            <Label text="💰 Total Revenue" styleClass="stat-label"/>
+            <Label fx:id="lblTotalRev" text="₹0.00" styleClass="stat-number"/>
+            <Label text="All time collections" styleClass="stat-desc"/>
+        </VBox>
+        <VBox styleClass="stat-card, card-lavender" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="18" bottom="18" left="18" right="18"/></padding>
+            <Label text="🧾 Bills Generated" styleClass="stat-label"/>
+            <Label fx:id="lblBillCount" text="0" styleClass="stat-number"/>
+            <Label text="Total checkouts" styleClass="stat-desc"/>
+        </VBox>
+        <VBox styleClass="stat-card, card-peach" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="18" bottom="18" left="18" right="18"/></padding>
+            <Label text="📊 Avg Bill Amount" styleClass="stat-label"/>
+            <Label fx:id="lblAvgBill" text="₹0.00" styleClass="stat-number"/>
+            <Label text="Per checkout" styleClass="stat-desc"/>
+        </VBox>
+    </HBox>
+
+    <!-- Bills Table -->
+    <Label text="Bill History" styleClass="section-header"/>
+    <TableView fx:id="billTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colBillId"   text="Bill ID"      prefWidth="130"/>
+            <TableColumn fx:id="colCustName" text="Guest"        prefWidth="150"/>
+            <TableColumn fx:id="colBillRoom" text="Room"         prefWidth="70"/>
+            <TableColumn fx:id="colRoomChg"  text="Room (₹)"     prefWidth="110"/>
+            <TableColumn fx:id="colSvcChg"   text="Services (₹)" prefWidth="110"/>
+            <TableColumn fx:id="colTotalChg" text="Total (₹)"    prefWidth="110"/>
+            <TableColumn fx:id="colGenAt"    text="Date"         prefWidth="140"/>
+            <TableColumn fx:id="colExport"   text="Export"       prefWidth="100"/>
+        </columns>
+        <placeholder><Label text="No bills generated yet." styleClass="empty-label"/></placeholder>
+    </TableView>
+
+</VBox>

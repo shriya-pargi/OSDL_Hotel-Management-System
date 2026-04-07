@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-clean"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ocenia.hotel.ui.controllers.DashboardController"
+            xmlns="http://javafx.com/javafx/17">
+
+    <VBox spacing="24">
+        <padding><Insets top="28" bottom="28" left="28" right="28"/></padding>
+
+        <!-- Page Title -->
+        <VBox spacing="4">
+            <Label text="Dashboard" styleClass="page-title"/>
+            <Label text="Welcome back! Here's what's happening at OCENIA today."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- Stat Cards Row -->
+        <HBox spacing="16">
+            <VBox styleClass="stat-card, card-lavender" HBox.hgrow="ALWAYS" spacing="8">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                <Label text="🏨  Total Rooms" styleClass="stat-label"/>
+                <Label fx:id="lblTotalRooms" text="0" styleClass="stat-number"/>
+                <Label text="All room inventory" styleClass="stat-desc"/>
+            </VBox>
+            <VBox styleClass="stat-card, card-mint" HBox.hgrow="ALWAYS" spacing="8">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                <Label text="✅  Available" styleClass="stat-label"/>
+                <Label fx:id="lblAvailable" text="0" styleClass="stat-number"/>
+                <Label text="Ready for guests" styleClass="stat-desc"/>
+            </VBox>
+            <VBox styleClass="stat-card, card-peach" HBox.hgrow="ALWAYS" spacing="8">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                <Label text="🔴  Occupied" styleClass="stat-label"/>
+                <Label fx:id="lblOccupied" text="0" styleClass="stat-number"/>
+                <Label text="Currently checked in" styleClass="stat-desc"/>
+            </VBox>
+            <VBox styleClass="stat-card, card-sky" HBox.hgrow="ALWAYS" spacing="8">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                <Label text="💵  Revenue" styleClass="stat-label"/>
+                <Label fx:id="lblRevenue" text="₹0" styleClass="stat-number"/>
+                <Label text="Total collected" styleClass="stat-desc"/>
+            </VBox>
+        </HBox>
+
+        <!-- Occupancy Progress Bar -->
+        <VBox styleClass="card-white" spacing="10">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Occupancy Rate" styleClass="section-header" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblOccupancyPct" text="0%" styleClass="pct-label"/>
+            </HBox>
+            <ProgressBar fx:id="occupancyBar" maxWidth="Infinity" prefHeight="16"
+                         progress="0" styleClass="occupancy-bar"/>
+        </VBox>
+
+        <!-- Room Grid -->
+        <VBox spacing="12">
+            <Label text="Room Overview" styleClass="section-header"/>
+            <FlowPane fx:id="roomCardsPane" hgap="14" vgap="14"/>
+        </VBox>
+
+        <!-- Waiting Queue -->
+        <VBox styleClass="card-white" spacing="10">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <Label text="⏳  Waiting Queue" styleClass="section-header"/>
+            <ListView fx:id="waitingList" prefHeight="100" styleClass="queue-list"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

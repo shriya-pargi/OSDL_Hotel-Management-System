@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ocenia.hotel.ui.controllers.MainController"
+            styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/17">
+
+    <!-- ===== TOP HEADER ===== -->
+    <top>
+        <HBox styleClass="top-header" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="14" bottom="14" left="24" right="24"/></padding>
+            <Label text="🏨" style="-fx-font-size:26px;"/>
+            <VBox spacing="2">
+                <Label text="OCENIA" styleClass="brand-name"/>
+                <Label text="Hotel Management System" styleClass="brand-sub"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="clockLabel" styleClass="clock-label"/>
+            <Button text="💾  Save" styleClass="btn-save" onAction="#handleSave"/>
+        </HBox>
+    </top>
+
+    <!-- ===== SIDEBAR + CONTENT ===== -->
+    <center>
+        <HBox>
+            <!-- Sidebar -->
+            <VBox styleClass="sidebar" spacing="4" minWidth="195" maxWidth="195">
+                <padding><Insets top="20" bottom="20" left="12" right="12"/></padding>
+
+                <Label text="NAVIGATION" styleClass="sidebar-section-label"/>
+
+                <Button fx:id="btnDashboard" text="🏠   Dashboard"
+                        styleClass="sidebar-btn, sidebar-btn-active"
+                        maxWidth="Infinity" onAction="#showDashboard"/>
+                <Button fx:id="btnRooms" text="🛏   Rooms"
+                        styleClass="sidebar-btn" maxWidth="Infinity"
+                        onAction="#showRooms"/>
+                <Button fx:id="btnCustomers" text="👤   Customers"
+                        styleClass="sidebar-btn" maxWidth="Infinity"
+                        onAction="#showCustomers"/>
+                <Button fx:id="btnBooking" text="📋   Booking"
+                        styleClass="sidebar-btn" maxWidth="Infinity"
+                        onAction="#showBooking"/>
+                <Button fx:id="btnCheckout" text="🚪   Checkout"
+                        styleClass="sidebar-btn" maxWidth="Infinity"
+                        onAction="#showCheckout"/>
+                <Button fx:id="btnBilling" text="💰   Billing"
+                        styleClass="sidebar-btn" maxWidth="Infinity"
+                        onAction="#showBilling"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label text="SYSTEM" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnLogs" text="📝   System Logs"
+                        styleClass="sidebar-btn" maxWidth="Infinity"
+                        onAction="#showLogs"/>
+            </VBox>
+
+            <!-- Main Content Area -->
+            <StackPane fx:id="contentArea" HBox.hgrow="ALWAYS"
+                       styleClass="content-area"/>
+        </HBox>
+    </center>
+
+</BorderPane>
