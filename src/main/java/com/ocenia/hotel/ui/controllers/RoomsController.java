@@ -119,6 +119,10 @@ public class RoomsController implements Initializable {
         String type = cbRoomType.getValue();
         String priceStr = tfBasePrice.getText().trim();
 
+        if (!num.matches("\\d+")) {
+            showAlert("Room number must contain only digits.");
+            return;
+        }
         // UI-level validation (mirrors model constraints)
         if (num.isEmpty()) {
             showAlert("Room number must not be empty.");

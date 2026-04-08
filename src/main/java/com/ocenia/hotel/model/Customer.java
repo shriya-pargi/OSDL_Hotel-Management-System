@@ -51,6 +51,9 @@ public class Customer implements Serializable {
         if (age <= 18) {
             throw new IllegalArgumentException("Customer age must be greater than 18.");
         }
+        if (phone == null || !phone.matches("\\d{10}")) {
+            throw new IllegalArgumentException("Phone number must be exactly 10 digits.");
+        }
         this.id = id;
         this.name = name;
         this.phone = phone;

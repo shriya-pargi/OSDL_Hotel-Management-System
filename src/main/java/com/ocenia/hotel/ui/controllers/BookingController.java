@@ -101,6 +101,9 @@ public class BookingController implements Initializable {
         if (name.isEmpty() || phone.isEmpty()) {
             alert("Name and phone are required."); return;
         }
+        if (!phone.matches("\\d{10}")) {
+            alert("Phone number must be exactly 10 digits."); return;
+        }
         if (room == null) {
             alert("No available room selected."); return;
         }
@@ -146,6 +149,9 @@ public class BookingController implements Initializable {
 
         if (name.isEmpty() || phone.isEmpty()) {
             alert("Name and phone required for auto-booking."); return;
+        }
+        if (!phone.matches("\\d{10}")) {
+            alert("Phone number must be exactly 10 digits."); return;
         }
         if (checkIn == null || checkOut == null) {
             alert("Check-in and check-out dates are required."); return;

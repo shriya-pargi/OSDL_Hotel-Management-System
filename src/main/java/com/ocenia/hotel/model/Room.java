@@ -19,6 +19,9 @@ public abstract class Room implements Serializable {
     }
 
     public Room(String roomNumber, double basePrice) {
+        if (roomNumber == null || !roomNumber.matches("\\d+")) {
+            throw new IllegalArgumentException("Room number must contain only digits.");
+        }
         if (roomNumber == null || roomNumber.trim().isEmpty()) {
             throw new IllegalArgumentException("Room number must not be empty.");
         }
